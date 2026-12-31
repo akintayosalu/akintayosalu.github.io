@@ -1,0 +1,121 @@
+---
+layout: site
+title: About
+permalink: /
+---
+{% assign bg = site.data.background %}
+<section class="hero">
+  <div class="intro">
+    <h1>Akintayo Salu</h1>
+    <p class="big">I’m a software engineer in Investment Banking Engineering at Goldman Sachs, building AI search tools and the data pipelines behind them.</p>
+    <p>Outside work I build trading systems, most recently a C++ matching engine and a research platform for prediction markets. I studied Electrical and Computer Engineering at Carnegie Mellon.</p>
+    <p class="links">
+      <a class="btn" href="#projects">See my projects</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+    </p>
+  </div>
+  <img src="{{ '/assets/img/portrait.jpg' | relative_url }}" width="1300" height="1490" alt="Akintayo Salu standing by a curved glass railing in a sunlit atrium">
+</section>
+
+<section class="band" id="work">
+  <h2>Work</h2>
+  {% for job in site.data.experience %}
+  <article class="job">
+    <header>
+      <h3>{{ job.role }}</h3>
+      <p>{{ job.company }}<br>{{ job.team }}<br>{{ job.place }}</p>
+      <p class="date">{{ job.dates }}</p>
+    </header>
+    <div>
+      <p class="big">{{ job.lead }}</p>
+      <dl class="stats">
+        {% for s in job.stats %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+        {% endfor %}
+      </dl>
+      <div class="items">
+        {% for w in job.work %}<div><h4>{{ w.title }}</h4><p>{{ w.text | escape }}</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="band deep" id="projects">
+  <h2>Projects</h2>
+  {% for p in site.data.projects.featured %}
+  <article class="project">
+    <div>
+      <h3>{{ p.name }}</h3>
+      <p class="date">{{ p.dates }}</p>
+      <p>{{ p.summary }}</p>
+      <p class="links">
+        {% for l in p.links %}<a {% if forloop.first %}class="btn" {% endif %}href="{{ l.url }}">{{ l.label }}</a>
+        {% endfor %}
+      </p>
+    </div>
+    <div>
+      <p class="finding">{{ p.finding }}</p>
+      <p class="cap">{{ p.stats_title }}</p>
+      <dl class="stats{% if p.flow %} flow{% endif %}">
+        {% for s in p.stats %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+        {% endfor %}
+      </dl>
+      <ul>
+        {% for x in p.points %}<li>{{ x }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="more">
+    {% for p in site.data.projects.more %}
+    <article>
+      <h3>{{ p.name }}</h3>
+      <p class="date">{{ p.dates }}</p>
+      <p>{{ p.text }}</p>
+    </article>
+    {% endfor %}
+    <article>
+      <h3>Earlier projects</h3>
+      {% for p in site.data.projects.earlier %}
+      <p><a href="{{ p.url }}">{{ p.name }}</a><br>{{ p.text }}</p>
+      {% endfor %}
+    </article>
+  </div>
+</section>
+
+<section class="band" id="background">
+  <h2>Background</h2>
+  <div class="bg">
+    <div>
+      <h3>{{ bg.education.school }}</h3>
+      <p>{{ bg.education.degree }}<br>{{ bg.education.concentration }}</p>
+      <p class="date">{{ bg.education.date }}, {{ bg.education.place }}</p>
+      <h4>Relevant coursework</h4>
+      <ul class="plain">
+        {% for c in bg.education.courses %}<li>{{ c }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3>Technical skills</h3>
+      <dl class="skills">
+        {% for s in bg.skills %}<div><dt>{{ s.name }}</dt><dd>{{ s.items }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="band glass" id="contact">
+  <h2>Get in touch</h2>
+  <p class="mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  <p class="links">
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://github.com/{{ site.github_username }}/akintayosalu.github.io">Source for this site</a>
+  </p>
+</footer>

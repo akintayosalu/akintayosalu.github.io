@@ -1,0 +1,32 @@
+education:
+  school: Carnegie Mellon University
+  place: Pittsburgh, PA
+  degree: B.S. in Electrical and Computer Engineering
+  concentration: Concentration in Software Systems
+  date: May 2025
+  courses:
+    - Parallel Computer Architecture and Programming
+    - Distributed Systems
+    - Computer Networks
+    - Search Engines
+    - Introduction to Computer Systems
+    - Introduction to Machine Learning
+    - Structure and Design of Digital Systems
+    - Introduction to Mathematical Finance
+skills:
+  - name: Languages
+    items: Python, Java, C++, C, TypeScript, SystemVerilog, Assembly
+  - name: Frameworks, APIs and protocols
+    items: React, FastAPI, Spring Boot, REST, GraphQL, Model Context Protocol (MCP)
+  - name: Systems
+    items: >-
+      Distributed systems design, concurrency, low-latency systems, networking, parallel programming
+      (CUDA, OpenMP), machine-level programming, hardware description
+  - name: Data, ML and markets
+    items: >-
+      Data structures and algorithms, ETL and data pipelines, search and information retrieval, machine
+      learning (neural networks, k-nearest neighbors), market microstructure
+  - name: Tools
+    items: >-
+      Git, Linux, AWS (ECS, DynamoDB, API Gateway, Application Load Balancer), Kubernetes, Snowflake,
+      Elasticsearch, Prometheus, Kerberos, JWT, OpenID Connect

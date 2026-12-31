@@ -1,0 +1,49 @@
+# Work experience, newest first. Each role: optional `stats` (big numbers) and `work` items.
+- company: Goldman Sachs
+  role: Software Engineer
+  team: Investment Banking Engineering
+  place: New York City
+  dates: July 2025 – Present
+  lead: >-
+    I built an AI-powered coverage lookup tool that lets investment bankers ask open-ended questions
+    to find the right coverage team and client information. It answers in seconds what took multiple
+    minutes in external CRM systems.
+  stats:
+    - { value: "3,000", label: users }
+    - { value: "950", label: weekly active users }
+    - { value: "~7,500", label: search queries per day }
+    - { value: "3 s", label: average time to an answer }
+  work:
+    - title: IB Coverage Lookup
+      text: React frontend and FastAPI backend, serving open-ended queries over coverage and client data.
+    - title: Contact data pipeline
+      text: >-
+        Python ETL running as a Kubernetes CronJob that moves 1.8M external contact records from
+        Snowflake to Elasticsearch, refreshed daily in about 30 minutes.
+    - title: Review committees on AWS
+      text: >-
+        Migrated the on-premises application that manages internal committees reviewing the fairness of
+        M&A transactions, moving its services, storage and APIs to Amazon ECS, DynamoDB and API Gateway.
+    - title: Automated user provisioning
+      text: >-
+        A Python CronJob that ingests training records, checks eligibility with internal identity
+        services and places entitlement orders, reconciling existing ones to prevent duplicates.
+        Provisioning went from multiple hours to minutes.
+
+- company: Goldman Sachs
+  role: Engineering Summer Analyst
+  team: Investment Banking Engineering
+  place: New York City
+  dates: June – August 2024
+  lead: >-
+    I developed an LLM-powered extraction pipeline that turns M&A deal documents into structured data,
+    saving bankers hours of manual lookups.
+  stats:
+    - { value: "4,000", label: deal documents processed }
+    - { value: "20", label: "attributes extracted, such as bid history" }
+    - { value: "97%", label: extraction accuracy }
+  work:
+    - title: GraphQL API
+      text: Spring Boot endpoints for querying the structured data extracted from deal documents.
+    - title: Deal explorer
+      text: A React web application where bankers access and explore the extracted deal information.

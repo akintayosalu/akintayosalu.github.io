@@ -1,0 +1,59 @@
+# `featured` projects get a full panel; `more` and `earlier` are compact lists.
+featured:
+  - name: Prediction-market signal research platform
+    dates: December 2026 – Present
+    finding: Copying historically profitable traders lost 1% on average after fees, despite winning 53% of trades.
+    summary: >-
+      An event-driven platform in Python for Polymarket sports markets. It ranks about 1,000 wallets on
+      return and consistency, records live order books and trades, turns the best wallets' trades into
+      signals, and tests three copying strategies with simulated trades under realistic fills, fees and risk limits.
+    stats_title: Six days of live simulation, following about 250 wallets
+    flow: true
+    stats:
+      - { value: "250,000+", label: wallet orders seen }
+      - { value: "916", label: buy signals }
+      - { value: "285", label: simulated trades }
+    points:
+      - Components talk only through typed events on an in-process publish/subscribe bus, handling up to about 1 million order-book updates an hour with bounded queues.
+      - An append-only event store allows exact replay.
+      - Built with a self-checking multi-agent AI workflow (researcher, planner, tester, implementer and reviewer) that verifies and fixes code before human review.
+    links:
+      - { label: Open the live site, url: "https://polymake.akintayosalu.com" }
+      - { label: Source on GitHub, url: "https://github.com/akintayosalu/p0lymake" }
+
+  - name: Deterministic matching engine
+    dates: November – December 2026
+    finding: Replay the same input log and the output is identical, byte for byte.
+    summary: >-
+      A limit order book and matching engine in C++ with price-time priority. It supports limit and market
+      orders, cancels and FIX-style cancel/replace, and publishes execution reports and a sequenced
+      market-data feed.
+    stats_title: Measured performance
+    stats:
+      - { value: "800,000+", label: requests per second }
+      - { value: "1.2 µs", label: median latency }
+      - { value: "3.5 µs", label: p99 latency }
+    points:
+      - The order lifecycle is a pure state machine with explicit invariants and fail-stop handling. Full determinism is what enables failover.
+      - Hash maps give constant-time order lookup.
+      - Tests include byte-for-byte replay checks, with AddressSanitizer and UBSan catching memory errors and undefined behavior.
+    links:
+      - { label: Try it in your browser, url: "https://engine.akintayosalu.com" }
+      - { label: Source on GitHub, url: "https://github.com/akintayosalu/tradestatemachine" }
+
+more:
+  - name: Distributed photo collage service
+    dates: April 2024
+    text: >-
+      Servers and user nodes in Java that coordinate to create collages, with multithreading for concurrent
+      requests. Two-phase commit and write-ahead logging keep transactions atomic through lost messages and
+      node failures.
+  - name: Custom transport layer
+    dates: November 2023
+    text: >-
+      A transport layer over UDP in Python that runs 5+ file transfers at once on a single port. Selective
+      repeat with acknowledgements and a sliding window recovers lost packets.
+
+earlier:
+  - { name: Algobot, text: Algorithmic trading bot in Python, url: "https://github.com/akintayosalu/algobot" }
+  - { name: Maze-112Run, text: 3D endless runner in Python and OpenCV, url: "https://github.com/akintayosalu/Maze-112Run" }
